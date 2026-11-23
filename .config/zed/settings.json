@@ -1,5 +1,4 @@
 {
-  "base_keymap": "VSCode",
   "auto_update": true,
   "disable_ai": true,
   "use_podman": true,
@@ -8,6 +7,13 @@
   "node": {
     "ignore_system_version": false,
   },
+
+  /*
+   * Keyboard controls and completion
+   */
+  "base_keymap": "VSCode",
+  "show_completions_on_input": false,
+  "show_edit_predictions": false,
 
   /*
    * Panels and windows
@@ -223,5 +229,5 @@
   "git_panel": {
     "group_by": "staging",
   },
-  "diff_view_style": "split",
+  "diff_view_style": "unified",
 }
