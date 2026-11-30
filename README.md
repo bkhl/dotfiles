@@ -28,3 +28,19 @@ Checkout the main branch. _Will overwrite files in home directory if needed._
 ```sh
 git checkout -f main
 ```
+
+## Fonts
+
+The fonts are built in containers, and there are GitHub Action workflows that publish them as OCI artifacts to GHCR.
+
+Install/update fonts, and enable a timer that notifies when there are updates:
+
+```sh
+make install
+```
+
+Check if there are updates:
+
+```sh
+make check
+```

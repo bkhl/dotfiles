@@ -30,8 +30,8 @@
    * Appearance
    */
 
-  "ui_font_family": "Inter BKHL Variable",
-  "buffer_font_family": "Iosevka BKHL Sans Normal",
+  "ui_font_family": "Inter Variable ss04",
+  "buffer_font_family": "Synkronisius Sans Normal",
   "ui_font_size": 18.0,
   "buffer_font_size": 16.0,
   "theme": {

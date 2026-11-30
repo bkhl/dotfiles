@@ -1,0 +1,21 @@
+FROM docker.io/library/alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a AS builder
+
+# renovate: datasource=github-release-attachments depName=silnrsi/font-charis
+ARG CHARIS_VERSION=v7.000
+ARG CHARIS_DIGEST=e3237b1303c5d31af8f59b1d1914886c5e873b77c71390e4742fb3bc1c187666
+
+RUN <<HERE
+set -xeuo pipefail
+
+version="${CHARIS_VERSION#v}"
+
+wget -O /tmp/charis.zip "https://github.com/silnrsi/font-charis/releases/download/${CHARIS_VERSION}/Charis-${version}.zip"
+echo "${CHARIS_DIGEST}  /tmp/charis.zip" | sha256sum -c -
+
+mkdir /data
+unzip -j /tmp/charis.zip "Charis-${version}/*.ttf" "Charis-${version}/OFL.txt" -d /data
+HERE
+
+FROM scratch
+
+COPY --from=builder /data /

@@ -1,0 +1,41 @@
+{
+  extends: [
+    'config:recommended',
+    'docker:pinDigests',
+  ],
+
+  dependencyDashboard: false,
+
+  'github-actions': {
+    enabled: false,
+  },
+
+  ignoreTests: true,
+
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/(^|/)Containerfile$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)\\s+ARG \\w+_DIGEST=(?<currentDigest>\\S+)',
+      ],
+    },
+  ],
+
+  packageRules: [
+    {
+      matchManagers: [
+        'dockerfile',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+        'digest',
+        'pinDigest',
+      ],
+      automerge: true,
+    },
+  ],
+}

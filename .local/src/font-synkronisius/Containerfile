@@ -1,0 +1,39 @@
+FROM docker.io/library/node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS builder
+
+# renovate: datasource=github-tags depName=be5invis/Iosevka
+ARG IOSEVKA_VERSION=v34.9.2
+ARG IOSEVKA_DIGEST=81f991a8e4bae8c973f070dc3c4e593df0b195ea
+
+WORKDIR /iosevka
+
+RUN <<HERE
+set -xeuo pipefail
+
+apt-get update
+apt-get install -y --no-install-recommends ca-certificates git ttfautohint
+
+git init --quiet
+git fetch --depth=1 https://github.com/be5invis/Iosevka.git "${IOSEVKA_DIGEST}"
+git checkout --quiet FETCH_HEAD
+
+npm ci
+HERE
+
+COPY private-build-plans.toml ./
+
+ARG FAMILY
+
+ENV SOURCE_DATE_EPOCH=0
+
+RUN <<HERE
+set -xeuo pipefail
+
+npm run build -- "ttf::synkronisius-${FAMILY}"
+
+mkdir /data
+cp "dist/synkronisius-${FAMILY}"/TTF/*.ttf LICENSE.md /data/
+HERE
+
+FROM scratch
+
+COPY --from=builder /data /

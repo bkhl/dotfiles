@@ -1,0 +1,26 @@
+---
+name: Charis
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/artifact.yml
+      - .github/workflows/font-charis.yml
+      - .local/src/font-charis/**
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  artifact:
+    name: Artifact
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/artifact.yml
+    with:
+      name: font-charis

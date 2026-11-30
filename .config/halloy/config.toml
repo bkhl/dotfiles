@@ -24,7 +24,7 @@ light = "Macaw Light"
 dark = "Macaw Dark"
 
 [font]
-family = "Inter BKHL Variable"
+family = "Inter Variable ss04"
 size = 18
 
 [keyboard]

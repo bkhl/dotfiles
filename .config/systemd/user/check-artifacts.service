@@ -1,0 +1,13 @@
+[Unit]
+Description=Check for updates to files installed from artifacts
+OnFailure=check-artifacts-failed.service
+StartLimitIntervalSec=6h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/make -C %h notify
+TimeoutStartSec=5min
+Restart=on-failure
+RestartSec=15min
+RestartMode=direct
