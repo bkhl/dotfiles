@@ -4,6 +4,7 @@ RUNNER := podman
 
 REGISTRY := ghcr.io/bkhl/dotfiles
 ARTIFACT := $(REGISTRY)/font-inter:latest
+ARTIFACT_TYPE := application/vnd.bkhl.font.v1
 
 DIST := ../dist/font-inter
 
@@ -16,5 +17,5 @@ build:
 	$(RUNNER) build --file Containerfile --output type=local,dest=$(DIST) .
 
 push:
-	$(RUNNER) artifact add --replace $(ARTIFACT) $(DIST)/*
+	$(RUNNER) artifact add --replace --type $(ARTIFACT_TYPE) $(ARTIFACT) $(DIST)/*
 	$(RUNNER) artifact push $(ARTIFACT)
