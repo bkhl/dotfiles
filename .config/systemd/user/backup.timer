@@ -4,6 +4,7 @@ Description=Backup
 [Timer]
 OnCalendar=*-*-* 00:00:00
 Persistent=true
+RandomizedDelaySec=10min
 
 [Install]
 WantedBy=timers.target
