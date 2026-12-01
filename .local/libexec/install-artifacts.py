@@ -25,23 +25,24 @@ DIRECTORIES = {
     "font-synkronisius": FONTS / "Synkronisius",
 }
 
-DIGEST_FILE = ".digest"
-
 
 def run(*command):
     return subprocess.run(command, check=True, stdout=subprocess.PIPE).stdout
-
-
-def installed_digest(directory):
-    path = directory / DIGEST_FILE
-    return path.read_text().strip() if path.exists() else None
 
 
 def sha256(data):
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
-def remote_digests(name):
+def installed_files(directory):
+    return sorted(
+        (path.name, sha256(path.read_bytes()))
+        for path in directory.glob("[!.]*")
+        if path.is_file()
+    )
+
+
+def remote_files(name):
     manifest = run("skopeo", "inspect", "--raw", f"docker://{REGISTRY}/{name}:latest")
 
     # Podman records the creation time in the manifest, so publishing the same files
@@ -51,10 +52,10 @@ def remote_digests(name):
         for layer in json.loads(manifest)["layers"]
     )
 
-    return sha256(manifest), sha256(json.dumps(files).encode())
+    return sha256(manifest), files
 
 
-def install(name, directory, manifest_digest, files_digest):
+def install(name, directory, manifest_digest):
     reference = f"{REGISTRY}/{name}@{manifest_digest}"
 
     run("podman", "artifact", "pull", "--quiet", reference)
@@ -63,7 +64,6 @@ def install(name, directory, manifest_digest, files_digest):
             shutil.rmtree(directory)
         directory.mkdir(parents=True)
         run("podman", "artifact", "extract", reference, directory)
-        (directory / DIGEST_FILE).write_text(f"{files_digest}\n")
     finally:
         run("podman", "artifact", "rm", reference)
 
@@ -77,7 +77,7 @@ def main():
 
     for name, directory in DIRECTORIES.items():
         try:
-            manifest_digest, files_digest = remote_digests(name)
+            manifest_digest, files = remote_files(name)
         except subprocess.CalledProcessError:
             if subcommand != "notify":
                 raise
@@ -85,10 +85,10 @@ def main():
             failed.append(name)
             continue
 
-        if files_digest == installed_digest(directory):
+        if files == installed_files(directory):
             print(f"{name}: up to date")
         elif subcommand == "install":
-            install(name, directory, manifest_digest, files_digest)
+            install(name, directory, manifest_digest)
         else:
             print(f"{name}: outdated")
             outdated.append(name)
