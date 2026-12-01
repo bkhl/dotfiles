@@ -128,7 +128,8 @@ function __git_prompt_command() {
         fi
     fi
 
-    if git diff --quiet; then
+    if git diff --quiet 2> /dev/null \
+        && git diff --cached --quiet 2> /dev/null; then
         __git_prompt_style='0'
     else
         __git_prompt_style='3'
