@@ -18,17 +18,17 @@ The fonts are built in containers, and there are GitHub Action workflows that pu
 Install/update fonts, enable a timer that notifies when there are updates, and set some GNOME settings:
 
 ```sh
-make install
+make -C ~ install
 ```
 
 Only install/update fonts:
 
 ```sh
-make artifacts
+make -C ~ artifacts
 ```
 
 Check if there are updates:
 
 ```sh
-make check
+make -C ~ check
 ```
