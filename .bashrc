@@ -29,7 +29,7 @@ shopt -s cmdhist
 
 # Huge history. Doesn't appear to slow things down, so why not?
 HISTSIZE=524288
-HISTFILESIZE=131072
+HISTFILESIZE=$HISTSIZE
 
 # Avoid duplicate entries
 HISTCONTROL=erasedups:ignoreboth
