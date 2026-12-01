@@ -1,7 +1,7 @@
 [Unit]
 Description=Backup
 OnFailure=backup-failed.service
-StartLimitIntervalSec=6h
+StartLimitIntervalSec=5h
 StartLimitBurst=6
 
 [Service]
@@ -9,7 +9,7 @@ Type=oneshot
 ExecStart=%h/.local/bin/backup
 Nice=10
 IOSchedulingClass=idle
-TimeoutStartSec=12h
+TimeoutStartSec=15min
 Restart=on-failure
 RestartSec=30min
 RestartMode=direct

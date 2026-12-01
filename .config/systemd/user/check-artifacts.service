@@ -1,7 +1,7 @@
 [Unit]
 Description=Check for updates to files installed from artifacts
 OnFailure=check-artifacts-failed.service
-StartLimitIntervalSec=6h
+StartLimitIntervalSec=2h
 StartLimitBurst=4
 
 [Service]
