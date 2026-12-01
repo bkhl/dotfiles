@@ -1,5 +1,6 @@
 [Unit]
 Description=Check for updates to files installed from artifacts
+PartOf=graphical-session.target
 
 [Timer]
 OnCalendar=daily
@@ -7,4 +8,4 @@ Persistent=true
 RandomizedDelaySec=1h
 
 [Install]
-WantedBy=timers.target
+WantedBy=graphical-session.target
