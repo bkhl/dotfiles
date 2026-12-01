@@ -27,10 +27,6 @@
 [diff]
     algorithm = histogram
     submodule = log
-[diff "elisp"]
-    xfuncname="^\\((((def\\S+)|use-package)\\s+\\S+)"
-[diff "org"]
-    xfuncname="^\\*+ +(.*)$"
 [alias]
 	st = status
 [gpg "ssh"]
