@@ -95,7 +95,12 @@ def main():
 
     if subcommand == "notify" and outdated:
         lines = outdated + [f"{name} (check failed)" for name in failed]
-        run("notify-send", "Updates available, run “make install”", "\n".join(lines))
+        run(
+            "notify-send",
+            "--app-name=Artifact updates",
+            "Updates available, run “make install”",
+            "\n".join(lines),
+        )
     elif failed:
         sys.exit(1)
 

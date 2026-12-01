@@ -3,4 +3,4 @@ Description=Notify that the check for updates to artifacts failed
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/notify-send "Checking for updates failed" "See “journalctl --user -u check-artifacts”"
+ExecStart=/usr/bin/notify-send --app-name="Artifact updates" "Checking for updates failed" "See “journalctl --user -u check-artifacts”"

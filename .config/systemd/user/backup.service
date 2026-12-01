@@ -1,5 +1,6 @@
 [Unit]
 Description=Backup
+OnFailure=backup-failed.service
 
 [Service]
 Type=oneshot

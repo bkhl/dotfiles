@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify that backup failed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send --app-name="Backup" "Backup failed" "See “journalctl --user -u backup”"
