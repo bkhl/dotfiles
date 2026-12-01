@@ -185,7 +185,6 @@
           "--rm",
           "--interactive",
           "--pid=host",
-          "--network=none",
           "ghcr.io/bkhl/tool-images/json-lsp:latest",
         ],
       },
