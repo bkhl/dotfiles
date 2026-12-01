@@ -9,8 +9,12 @@ bootstrap:
 desktop_config:
 	$(MAKE) -C .local/src/desktop_config
 
-install:
-	"$(CURDIR)/.local/libexec/install-artifacts.py" $@
+install: artifacts artifact_check_timer desktop_config
+
+artifacts:
+	"$(CURDIR)/.local/libexec/install-artifacts.py" install
+
+artifact_check_timer:
 	systemctl --user daemon-reload
 	systemctl --user enable --now check-artifacts.timer
 

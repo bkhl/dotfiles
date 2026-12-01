@@ -15,10 +15,16 @@ This makes `$HOME` a checkout of `main`, with untracked files hidden in `git sta
 
 The fonts are built in containers, and there are GitHub Action workflows that publish them as OCI artifacts to GHCR.
 
-Install/update fonts, and enable a timer that notifies when there are updates:
+Install/update fonts, enable a timer that notifies when there are updates, and set some GNOME settings:
 
 ```sh
 make install
+```
+
+Only install/update fonts:
+
+```sh
+make artifacts
 ```
 
 Check if there are updates:
