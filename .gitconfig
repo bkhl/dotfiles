@@ -21,7 +21,7 @@
 [branch]
     sort = -committerdate
 [tag]
-    sort = taggerdate
+    sort = creatordate
 [status]
     submoduleSummary = true
 [diff]
