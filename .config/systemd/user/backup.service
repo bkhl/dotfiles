@@ -11,3 +11,5 @@ TimeoutStartSec=12h
 Restart=on-failure
 RestartSec=30min
 RestartMode=direct
+# Fatal error in rclone, e.g. due to --max-delete.
+RestartPreventExitStatus=7
