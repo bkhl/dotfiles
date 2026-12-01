@@ -31,6 +31,10 @@ export LC_TELEPHONE="$LC_TIME"
 
 # Path
 for d in $HOME/.local/bin $HOME/.local/opt/*/bin; do
+    case ":$PATH:" in
+        *":$d:"*) continue ;;
+    esac
+
     if [ -d "$d" ]; then
         PATH="$d${PATH:+:$PATH}"
     fi
