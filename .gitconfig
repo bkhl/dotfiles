@@ -1,8 +1,6 @@
 [user]
 	email = bkhl@elektrubadur.se
 	name = Björn Lindström
-[include]
-    path = .gitconfig.local
 [init]
 	defaultBranch = main
 [fetch]
@@ -37,3 +35,5 @@
 	st = status
 [gpg "ssh"]
 	allowedSignersFile = ~/.ssh/allowed_signers
+[include]
+    path = .gitconfig.local
