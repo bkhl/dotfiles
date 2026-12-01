@@ -1,7 +1,12 @@
 [Unit]
 Description=Backup
 OnFailure=backup-failed.service
+StartLimitIntervalSec=6h
+StartLimitBurst=6
 
 [Service]
 Type=oneshot
 ExecStart=%h/.local/bin/backup
+Restart=on-failure
+RestartSec=30min
+RestartMode=direct
