@@ -68,9 +68,6 @@ CDPATH=".:~"
 # Allow expanded glob syntax
 shopt -s extglob
 
-# Exclude "." and ".." from glob expansion
-GLOBIGNORE=.:..
-
 
 ####
 # Programmable completion
