@@ -39,6 +39,7 @@ focus_up = "ctrl+alt+shift+up"
 buffer = "replace-pane"
 
 [actions.buffer]
+click_channel_discovery = "replace-pane"
 click_channel_name = "replace-pane"
 click_highlight = "replace-pane"
 click_nickname = { "open-query" = "replace-pane" }
@@ -46,6 +47,9 @@ join_channel = "replace-pane"
 open_internal = "replace-pane"
 message_channel = "replace-pane"
 message_user = "replace-pane"
+
+[actions.notification]
+open_buffer = "replace-pane"
 
 [buffer.server_messages.condense]
 messages = ["change-nick", "join", "part", "quit"]

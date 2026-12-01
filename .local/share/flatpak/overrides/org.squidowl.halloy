@@ -1,3 +1,4 @@
 [Context]
 filesystems=xdg-config/halloy;
+# With Wayland the title bar does not follow dark mode in GNOME.
 sockets=!wayland;x11;
