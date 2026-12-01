@@ -91,7 +91,7 @@ def main():
         except (EOFError, KeyboardInterrupt):
             answer = None
         if answer != "overwrite":
-            sys.exit("\nAborted..")
+            sys.exit("\nAborted.")
 
         git("checkout", "--quiet", "--force", "-B", "main", "--track", "origin/main")
     except BaseException:
