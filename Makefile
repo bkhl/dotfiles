@@ -18,5 +18,9 @@ artifact_check_timer:
 	systemctl --user daemon-reload
 	systemctl --user enable --now check-artifacts.timer
 
+backup_timer:
+	systemctl --user daemon-reload
+	systemctl --user enable --now backup.timer
+
 check notify:
 	"$(CURDIR)/.local/libexec/install-artifacts.py" $@
