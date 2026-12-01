@@ -4,15 +4,12 @@
 [init]
 	defaultBranch = main
 [fetch]
-    fsckobjects = true
 	parallel = 10
 [pull]
 	ff = only
 [push]
 	autoSetupRemote = true
 [transfer]
-    fsckobjects = true
-[receive]
     fsckobjects = true
 [merge]
     conflictstyle = zdiff3
