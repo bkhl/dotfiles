@@ -3,11 +3,6 @@
   "disable_ai": true,
   "use_podman": true,
 
-  // This prevents Zed from downloading Node.
-  "node": {
-    "ignore_system_version": false,
-  },
-
   /*
    * Keyboard controls and completion
    */
