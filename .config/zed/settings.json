@@ -64,9 +64,7 @@
 
   // Prevent extensions from downloading language servers &c. I prefer instead
   // to launch them with Podman, see below.
-  "granted_extension_capabilities": [
-    { "kind": "process:exec", "command": "*", "args": ["**"] },
-  ],
+  "granted_extension_capabilities": [],
 
   /*
    * Languages and language servers
