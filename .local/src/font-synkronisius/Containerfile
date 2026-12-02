@@ -25,7 +25,7 @@ ARG FAMILY
 
 ENV SOURCE_DATE_EPOCH=0
 
-RUN <<HERE
+RUN --mount=type=tmpfs,target=/iosevka/dist <<HERE
 set -xeuo pipefail
 
 npm run build -- "ttf::synkronisius-${FAMILY}"
@@ -36,4 +36,4 @@ HERE
 
 FROM scratch
 
-COPY --from=builder /data /
+COPY --from=builder /data /Synkronisius

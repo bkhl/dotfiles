@@ -1,0 +1,27 @@
+---
+name: Gram extensions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/artifact.yml
+      - .local/libexec/package-artifact.sh
+      - .github/workflows/extensions-gram.yml
+      - .local/src/extensions-gram/**
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  artifact:
+    name: Artifact
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/artifact.yml
+    with:
+      name: extensions-gram

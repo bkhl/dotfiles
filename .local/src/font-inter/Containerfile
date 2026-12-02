@@ -4,29 +4,28 @@ FROM docker.io/library/python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f
 ARG INTER_VERSION=v4.1
 ARG INTER_DIGEST=9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e
 
-COPY requirements.txt /tmp/
-
-RUN pip install --no-cache-dir --requirement /tmp/requirements.txt
+RUN --mount=type=bind,source=requirements.txt,target=/build/requirements.txt \
+    pip install --no-cache-dir --requirement /build/requirements.txt
 
 ENV SOURCE_DATE_EPOCH=0
 
-RUN <<HERE
+RUN --mount=type=tmpfs,target=/build <<HERE
 set -xeuo pipefail
 
-wget -O /tmp/inter.zip "https://github.com/rsms/inter/releases/download/${INTER_VERSION}/Inter-${INTER_VERSION#v}.zip"
-echo "${INTER_DIGEST}  /tmp/inter.zip" | sha256sum -c -
+wget -O /build/inter.zip "https://github.com/rsms/inter/releases/download/${INTER_VERSION}/Inter-${INTER_VERSION#v}.zip"
+echo "${INTER_DIGEST}  /build/inter.zip" | sha256sum -c -
 
-mkdir /tmp/inter /data
-unzip /tmp/inter.zip -d /tmp/inter
+mkdir /build/inter /data
+unzip /build/inter.zip -d /build/inter
 
 for suffix in "" "-Italic"; do
     pyftfeatfreeze \
         --features ss04 \
-        "/tmp/inter/InterVariable${suffix}.ttf" \
+        "/build/inter/InterVariable${suffix}.ttf" \
         "/data/InterVariableSS04${suffix}.ttf"
 done
 
-cp /tmp/inter/LICENSE.txt /data/
+cp /build/inter/LICENSE.txt /data/
 HERE
 
 RUN python <<HERE
@@ -47,4 +46,4 @@ HERE
 
 FROM scratch
 
-COPY --from=builder /data /
+COPY --from=builder /data /Inter

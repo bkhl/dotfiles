@@ -1,0 +1,186 @@
+{
+  /*
+   * Keyboard controls and completion
+   */
+  "base_keymap": "VSCode",
+  "show_completions_on_input": false,
+
+  /*
+   * Panels and windows
+   */
+
+  "restore_on_startup": "launchpad",
+  "session": {
+    "restore_unsaved_buffers": true,
+  },
+
+  /*
+   * Appearance
+   */
+
+  "ui_font_family": "Inter Variable ss04",
+  "buffer_font_family": "Synkronisius Sans Normal",
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "system",
+    "light": "Modus Operandi",
+    "dark": "Modus Vivendi Tritanopia",
+  },
+
+  /*
+   * Extensions
+   */
+
+  // Prevent extensions from downloading language servers &c. I prefer instead
+  // to launch them with Podman, see below.
+  "granted_extension_capabilities": [],
+
+  /*
+   * Languages and language servers
+   */
+
+  // This disables language servers by default, so that I can instead enable
+  // them selectively by language or by project.
+  "enable_language_server": false,
+
+  // These prevent Gram from downloading and running its own copy of Prettier.
+  // Formatter can still be configured per language below.
+  "formatter": "language_server",
+  "prettier": { "allowed": false },
+
+  "languages": {
+    "Dockerfile": {
+      "enable_language_server": true,
+      "language_servers": ["dockerfile-language-server"],
+    },
+    "GitHub Actions": {
+      "enable_language_server": true,
+      "language_servers": ["gh-actions-language-server"],
+    },
+    "JSONC": {
+      "enable_language_server": true,
+      "language_servers": ["json-language-server"],
+      "formatter": {
+        "external": {
+          "command": "podman",
+          "arguments": [
+            "run",
+            "--rm",
+            "--interactive",
+            "--network=none",
+            "ghcr.io/bkhl/tool-images/prettier:latest",
+            "--parser=jsonc",
+            "--trailing-comma=all",
+          ],
+        },
+      },
+      "format_on_save": "on",
+    },
+    "Shell Script": {
+      "enable_language_server": true,
+      "language_servers": ["bash-language-server"],
+    },
+    "TOML": {
+      "enable_language_server": true,
+      "language_servers": ["taplo"],
+    },
+    "YAML": {
+      "enable_language_server": true,
+      "language_servers": ["yaml-language-server"],
+    },
+  },
+
+  // The GitHub Actions extension does not itself detect workflow files.
+  "file_types": {
+    "GitHub Actions": [
+      "**/.github/workflows/*.yml",
+      "**/.github/workflows/*.yaml",
+    ],
+  },
+
+  "lsp": {
+    "bash-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--userns=keep-id",
+          "--network=none",
+          "ghcr.io/bkhl/tool-images/bash-language-server:latest",
+        ],
+      },
+      "settings": {
+        "bashIde": {
+          "shellcheckArguments": "--exclude=SC1091",
+          "backgroundAnalysisMaxFiles": 0,
+        },
+      },
+    },
+    "dockerfile-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--network=none",
+          "ghcr.io/bkhl/tool-images/dockerfile-language-server:latest",
+        ],
+      },
+    },
+    "gh-actions-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "ghcr.io/bkhl/tool-images/gh-actions-language-server:latest",
+        ],
+      },
+    },
+    "json-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "ghcr.io/bkhl/tool-images/json-lsp:latest",
+        ],
+      },
+    },
+    "taplo": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "ghcr.io/bkhl/tool-images/taplo:latest",
+        ],
+      },
+    },
+    "yaml-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--userns=keep-id",
+          "ghcr.io/bkhl/tool-images/yaml-language-server:latest",
+        ],
+      },
+    },
+  },
+}

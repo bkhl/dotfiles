@@ -4,18 +4,18 @@ FROM docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e08478660
 ARG CHARIS_VERSION=v7.000
 ARG CHARIS_DIGEST=e3237b1303c5d31af8f59b1d1914886c5e873b77c71390e4742fb3bc1c187666
 
-RUN <<HERE
+RUN --mount=type=tmpfs,target=/build <<HERE
 set -xeuo pipefail
 
 version="${CHARIS_VERSION#v}"
 
-wget -O /tmp/charis.zip "https://github.com/silnrsi/font-charis/releases/download/${CHARIS_VERSION}/Charis-${version}.zip"
-echo "${CHARIS_DIGEST}  /tmp/charis.zip" | sha256sum -c -
+wget -O /build/charis.zip "https://github.com/silnrsi/font-charis/releases/download/${CHARIS_VERSION}/Charis-${version}.zip"
+echo "${CHARIS_DIGEST}  /build/charis.zip" | sha256sum -c -
 
 mkdir /data
-unzip -j /tmp/charis.zip "Charis-${version}/*.ttf" "Charis-${version}/OFL.txt" -d /data
+unzip -j /build/charis.zip "Charis-${version}/*.ttf" "Charis-${version}/OFL.txt" -d /data
 HERE
 
 FROM scratch
 
-COPY --from=builder /data /
+COPY --from=builder /data /Charis

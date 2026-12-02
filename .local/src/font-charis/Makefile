@@ -15,7 +15,8 @@ build:
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
 	$(RUNNER) build --file Containerfile --output type=local,dest=$(DIST) .
+	../../libexec/package-artifact.sh $(DIST)
 
 push:
-	$(RUNNER) artifact add --replace --type $(ARTIFACT_TYPE) $(ARTIFACT) $(DIST)/*
+	$(RUNNER) artifact add --replace --type $(ARTIFACT_TYPE) $(ARTIFACT) $(DIST)/*.tar.gz $(DIST)/*.sha256
 	$(RUNNER) artifact push $(ARTIFACT)

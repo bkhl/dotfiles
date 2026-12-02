@@ -16,6 +16,7 @@ help:
 	make --print-targets
 
 build: clean $(FAMILIES:%=build-%)
+	../../libexec/package-artifact.sh $(DIST)
 
 clean:
 	rm -rf $(DIST)
@@ -25,5 +26,5 @@ $(FAMILIES:%=build-%): build-%:
 	$(RUNNER) build --file Containerfile --build-arg FAMILY=$* --output type=local,dest=$(DIST) .
 
 push:
-	$(RUNNER) artifact add --replace --type $(ARTIFACT_TYPE) $(ARTIFACT) $(DIST)/*
+	$(RUNNER) artifact add --replace --type $(ARTIFACT_TYPE) $(ARTIFACT) $(DIST)/*.tar.gz $(DIST)/*.sha256
 	$(RUNNER) artifact push $(ARTIFACT)

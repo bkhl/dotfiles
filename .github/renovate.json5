@@ -25,7 +25,7 @@
         '/(^|/)Containerfile$/',
       ],
       matchStrings: [
-        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)\\s+ARG \\w+_DIGEST=(?<currentDigest>\\S+)',
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)\\s+ARG \\w+_DIGEST=(?<currentDigest>\\S+)',
       ],
     },
   ],

@@ -1,0 +1,133 @@
+FROM docker.io/library/rust:1.100.0-trixie@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254 AS builder
+
+# renovate: datasource=gitea-tags depName=GramEditor/gram registryUrl=https://codeberg.org
+ARG GRAM_VERSION=3.7.0
+ARG GRAM_DIGEST=636ba5e8ea70ff670154165e8a4bd8bc899698d1
+
+RUN --mount=type=tmpfs,target=/build <<HERE
+set -xeuo pipefail
+
+# cmake needed by build script of wasmtime-c-api-impl.
+apt-get update
+apt-get install -y --no-install-recommends cmake
+
+git clone --quiet --depth 1 --branch "${GRAM_VERSION}" https://codeberg.org/GramEditor/gram /build/gram
+test "$(git -C /build/gram rev-parse HEAD)" = "${GRAM_DIGEST}"
+
+cargo build \
+    --manifest-path /build/gram/Cargo.toml \
+    --release \
+    --locked \
+    --package extension_cli
+
+cp /build/gram/target/release/gram-extension /usr/local/bin/
+
+rustup target add wasm32-wasip2
+HERE
+
+# These need to match WASI_SDK_URL in crates/extension/src/extension_builder.rs
+# in Gram.
+ARG WASI_SDK_VERSION=25.0
+ARG WASI_SDK_DIGEST=52640dde13599bf127a95499e61d6d640256119456d1af8897ab6725bcf3d89c
+
+RUN --mount=type=tmpfs,target=/build <<HERE
+set -xeuo pipefail
+
+curl -sSfL -o /build/wasi-sdk.tar.gz \
+    "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SDK_VERSION%%.*}/wasi-sdk-${WASI_SDK_VERSION}-x86_64-linux.tar.gz"
+echo "${WASI_SDK_DIGEST}  /build/wasi-sdk.tar.gz" | sha256sum -c -
+
+mkdir -p /opt/gram-extension/wasi-sdk
+tar -xzf /build/wasi-sdk.tar.gz -C /opt/gram-extension/wasi-sdk --strip-components=1
+HERE
+
+# renovate: datasource=github-tags depName=kartikvashistha/zed-ansible
+ARG ANSIBLE_VERSION=1.0.0
+ARG ANSIBLE_DIGEST=0bf597ed8fb4e3de431def79eaec3521a018174a
+
+# renovate: datasource=github-tags depName=huacnlee/zed-csv
+ARG CSV_VERSION=v0.0.3
+ARG CSV_DIGEST=8d3c12917161220b5738bbdacd51ec247013abe3
+
+# renovate: datasource=github-tags depName=zed-extensions/dockerfile
+ARG DOCKERFILE_VERSION=v0.3.0
+ARG DOCKERFILE_DIGEST=b7654306705893d3617565443e1156ff956aacbe
+
+# No tags. Commit of version 0.2.0 in the Zed extension registry.
+ARG FENNEL_VERSION=main
+ARG FENNEL_DIGEST=93d723be679281aa18b1f402f3251b6cf3d91af1
+
+# renovate: datasource=github-tags depName=d1y/git_firefly
+ARG GIT_FIREFLY_VERSION=v0.1.9
+ARG GIT_FIREFLY_DIGEST=c63c6c0287ab5c8eb3872cf2bc8803e21c7a9675
+
+# No tags. Commit of version 0.0.1 in the Zed extension registry.
+ARG GITHUB_ACTIONS_VERSION=main
+ARG GITHUB_ACTIONS_DIGEST=1bc384bf0b76cda8e8e9c539b040f2da309e591b
+
+# No tags. Commit of version 0.2.0 in the Zed extension registry.
+ARG GOLANGCI_LINT_VERSION=main
+ARG GOLANGCI_LINT_DIGEST=e4afbfa3068d6267dee61d519bc7cf1a5a60cb0b
+
+# No tags. Commit of version 0.0.1 in the Zed extension registry.
+ARG GOTMPL_VERSION=master
+ARG GOTMPL_DIGEST=dfaaf4e16ff37113fb8f785a5cd7e923c3dd963c
+
+# renovate: datasource=github-tags depName=ChunzhengLab/json5-zed-extension
+ARG JSON5_VERSION=v0.1.1
+ARG JSON5_DIGEST=14e9d178d49adb9a2c609aade02b873d548b6671
+
+# renovate: datasource=github-tags depName=caius/zed-make
+ARG MAKE_VERSION=v1.1.2
+ARG MAKE_DIGEST=f7c5052790c20b4ec2aad87f28fc85860d151443
+
+# renovate: datasource=github-tags depName=vitallium/zed-modus-themes
+ARG MODUS_THEMES_VERSION=v0.2.1
+ARG MODUS_THEMES_DIGEST=1722adf6b183465d9cf8f61f16449a1ce8421042
+
+# No tags. Commit of version 0.4.0 in the Zed extension registry.
+ARG PERL_VERSION=master
+ARG PERL_DIGEST=eb27a19e69fed8a041b706b23a1f42fbafb29fd8
+
+# renovate: datasource=github-tags depName=bajrangCoder/zed-scss
+ARG SCSS_VERSION=v0.2.1
+ARG SCSS_DIGEST=18deab7712272b64a4ca24ed0950618631d77fa8
+
+RUN --mount=type=tmpfs,target=/build <<HERE
+set -xeuo pipefail
+
+mkdir /data
+
+while read -r id url commit <&3; do
+    git init --quiet "/build/source/${id}"
+    git -C "/build/source/${id}" fetch --quiet --depth 1 "${url}" "${commit}"
+    git -C "/build/source/${id}" checkout --quiet FETCH_HEAD
+
+    grep -Eqx "id = [\"']${id}[\"']" "/build/source/${id}/extension.toml"
+
+    mkdir -p "/build/output/${id}" "/data/${id}"
+    gram-extension \
+        --source-dir "/build/source/${id}" \
+        --output-dir "/build/output/${id}" \
+        --scratch-dir /opt/gram-extension
+    tar -xzf "/build/output/${id}/archive.tar.gz" -C "/data/${id}"
+done 3<<EXTENSIONS
+ansible        https://github.com/kartikvashistha/zed-ansible ${ANSIBLE_DIGEST}
+csv            https://github.com/huacnlee/zed-csv ${CSV_DIGEST}
+dockerfile     https://github.com/zed-extensions/dockerfile ${DOCKERFILE_DIGEST}
+fennel         https://github.com/notpeter/fennel-zed ${FENNEL_DIGEST}
+git-firefly    https://github.com/d1y/git_firefly ${GIT_FIREFLY_DIGEST}
+github-actions https://github.com/neoncitylights/zed-github-actions ${GITHUB_ACTIONS_DIGEST}
+golangci-lint  https://github.com/zed-extensions/golangci-lint ${GOLANGCI_LINT_DIGEST}
+gotmpl         https://github.com/hjr265/zed-gotmpl ${GOTMPL_DIGEST}
+json5          https://github.com/ChunzhengLab/json5-zed-extension ${JSON5_DIGEST}
+make           https://github.com/caius/zed-make ${MAKE_DIGEST}
+modus-themes   https://github.com/vitallium/zed-modus-themes ${MODUS_THEMES_DIGEST}
+perl           https://github.com/tree-sitter-perl/zed-perl ${PERL_DIGEST}
+scss           https://github.com/bajrangCoder/zed-scss ${SCSS_DIGEST}
+EXTENSIONS
+HERE
+
+FROM scratch
+
+COPY --from=builder /data /

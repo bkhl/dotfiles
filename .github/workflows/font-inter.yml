@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - .github/workflows/artifact.yml
+      - .local/libexec/package-artifact.sh
       - .github/workflows/font-inter.yml
       - .local/src/font-inter/**
   workflow_dispatch:
