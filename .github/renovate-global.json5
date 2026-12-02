@@ -1,0 +1,17 @@
+{
+  // Make some warnings that may need manual fixes ot be resolved errors instead, in order to
+  // make the run fail.
+  logLevelRemap: [
+    { matchMessage: "Package lookup failures", newLogLevel: "error" },
+    { matchMessage: "Repository has invalid config", newLogLevel: "error" },
+
+    // Authentication error, Bad credentials, Integration unauthorized, Rate limit exceeded, &c.
+    { matchMessage: "/ - aborting$/", newLogLevel: "error" },
+    { matchMessage: "Repository aborted due to potential secrets exposure", newLogLevel: "error" },
+    { matchMessage: "/^Error updating branch/", newLogLevel: "error" },
+
+    // A post-upgrade step failed.
+    { matchMessage: "artifactErrors", newLogLevel: "error" },
+    { matchMessage: "Base branch does not exist - skipping", newLogLevel: "error" },
+  ],
+}
