@@ -6,6 +6,7 @@
 
   dependencyDashboard: {
     enabled: true,
+    autoclose: true,
     osvVulnerabilitySummary: 'unresolved',
   },
 
