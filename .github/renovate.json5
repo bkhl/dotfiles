@@ -4,7 +4,12 @@
     'docker:pinDigests',
   ],
 
-  dependencyDashboard: false,
+  dependencyDashboard: {
+    enabled: true,
+    osvVulnerabilitySummary: 'unresolved',
+  },
+
+  abandonmentThreshold: '2 years',
 
   'github-actions': {
     enabled: false,
