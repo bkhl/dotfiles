@@ -30,12 +30,12 @@ cp /tmp/inter/LICENSE.txt /data/
 HERE
 
 RUN python <<HERE
-from pathlib import Path
+import pathlib
 
-from fontTools.ttLib import TTFont
+import fontTools.ttLib
 
-for path in Path("/data").glob("*.ttf"):
-    font = TTFont(path)
+for path in pathlib.Path("/data").glob("*.ttf"):
+    font = fontTools.ttLib.TTFont(path)
     for record in font["name"].names:
         record.string = (
             record.toUnicode()
