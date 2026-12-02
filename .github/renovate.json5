@@ -11,10 +11,6 @@
 
   abandonmentThreshold: '2 years',
 
-  'github-actions': {
-    enabled: false,
-  },
-
   ignoreTests: true,
 
   customManagers: [
