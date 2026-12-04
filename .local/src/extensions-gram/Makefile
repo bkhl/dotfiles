@@ -8,13 +8,18 @@ ARTIFACT_TYPE := application/vnd.bkhl.gram-extensions.v1
 
 DIST := ../dist/extensions-gram
 
+CACHE := $(REGISTRY)/extensions-gram-cache
+PUSH_CACHE :=
+
 help:
 	make --print-targets
 
 build:
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
-	$(RUNNER) build --file Containerfile --output type=local,dest=$(DIST) .
+	$(RUNNER) build --file Containerfile \
+		--cache-from $(CACHE) $(if $(PUSH_CACHE),--cache-to $(CACHE)) \
+		--output type=local,dest=$(DIST) .
 	../../libexec/package-artifact.sh $(DIST)
 
 push:
