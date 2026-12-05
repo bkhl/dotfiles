@@ -13,6 +13,40 @@ config:
 	# High contrast mode
 	dconf write /org/gnome/desktop/a11y/interface/high-contrast 'true'
 
+	# Accent colour
+	dconf write /org/gnome/desktop/interface/accent-color "'teal'"
+
+	# Clock
+	dconf write /org/gnome/desktop/interface/clock-format "'24h'"
+	dconf write /org/gnome/desktop/interface/clock-show-weekday 'true'
+
+	# Disable event sounds
+	dconf write /org/gnome/desktop/sound/event-sounds 'false'
+
+	# Night Light
+	dconf write /org/gnome/settings-daemon/plugins/color/night-light-enabled 'true'
+	dconf write /org/gnome/settings-daemon/plugins/color/night-light-schedule-automatic 'true'
+	dconf write /org/gnome/settings-daemon/plugins/color/night-light-temperature 'uint32 3700'
+
+	# Do not suspend when on AC power
+	dconf write /org/gnome/settings-daemon/plugins/power/sleep-inactive-ac-type "'nothing'"
+
+	# Disable automatic problem reporting by ABRT
+	dconf write /org/gnome/desktop/privacy/report-technical-problems 'false'
+
+	# File chooser
+	dconf write /org/gtk/settings/file-chooser/clock-format "'24h'"
+	dconf write /org/gtk/settings/file-chooser/sort-directories-first 'false'
+	dconf write /org/gtk/gtk4/settings/file-chooser/sort-directories-first 'false'
+
+	# Nautilus file manager
+	dconf write /org/gnome/nautilus/preferences/default-folder-viewer "'list-view'"
+	dconf write /org/gnome/nautilus/preferences/search-filter-time-type "'last_modified'"
+
+	# Ptyxis terminal emulator
+	dconf write /org/gnome/Ptyxis/restore-session 'false'
+	dconf write /org/gnome/Ptyxis/restore-window-size 'false'
+
 	# Disable activity hot corner
 	dconf write /org/gnome/desktop/interface/enable-hot-corners 'false'
 
