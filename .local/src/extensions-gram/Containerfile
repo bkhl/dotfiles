@@ -53,6 +53,10 @@ ARG CSV_DIGEST=8d3c12917161220b5738bbdacd51ec247013abe3
 ARG DOCKERFILE_VERSION=v0.3.0
 ARG DOCKERFILE_DIGEST=b7654306705893d3617565443e1156ff956aacbe
 
+# No tags. Commit of version 0.0.2 in the Zed extension registry.
+ARG ENV_VERSION=main
+ARG ENV_DIGEST=e3157c31fa3cf9511af16aae3e40b712b7eec549
+
 # No tags. Commit of version 0.2.0 in the Zed extension registry.
 ARG FENNEL_VERSION=main
 ARG FENNEL_DIGEST=93d723be679281aa18b1f402f3251b6cf3d91af1
@@ -73,9 +77,17 @@ ARG GOLANGCI_LINT_DIGEST=e4afbfa3068d6267dee61d519bc7cf1a5a60cb0b
 ARG GOTMPL_VERSION=master
 ARG GOTMPL_DIGEST=dfaaf4e16ff37113fb8f785a5cd7e923c3dd963c
 
+# No tags. Commit of version 0.0.1 in the Zed extension registry.
+ARG JINJA2_VERSION=master
+ARG JINJA2_DIGEST=c732da5b9106e0ca6e01a9880c194d37281ebf7e
+
 # renovate: datasource=github-tags depName=ChunzhengLab/json5-zed-extension
 ARG JSON5_VERSION=v0.1.1
 ARG JSON5_DIGEST=14e9d178d49adb9a2c609aade02b873d548b6671
+
+# renovate: datasource=github-tags depName=nervenes/zed-log
+ARG LOG_VERSION=v0.0.7
+ARG LOG_DIGEST=cbbdf73a0ae75988acb7fd71cece9a76270ac49d
 
 # renovate: datasource=github-tags depName=caius/zed-make
 ARG MAKE_VERSION=v1.1.2
@@ -88,6 +100,10 @@ ARG MODUS_THEMES_DIGEST=1722adf6b183465d9cf8f61f16449a1ce8421042
 # No tags. Commit of version 0.4.0 in the Zed extension registry.
 ARG PERL_VERSION=master
 ARG PERL_DIGEST=eb27a19e69fed8a041b706b23a1f42fbafb29fd8
+
+# renovate: datasource=github-tags depName=dargor/zed-python-requirements
+ARG PYTHON_REQUIREMENTS_VERSION=0.0.5
+ARG PYTHON_REQUIREMENTS_DIGEST=8216e06e89a6c5e3f824d9902aec4f40ee2c204b
 
 # renovate: datasource=github-tags depName=bajrangCoder/zed-scss
 ARG SCSS_VERSION=v0.2.1
@@ -115,15 +131,19 @@ done 3<<EXTENSIONS
 ansible        https://github.com/kartikvashistha/zed-ansible ${ANSIBLE_DIGEST}
 csv            https://github.com/huacnlee/zed-csv ${CSV_DIGEST}
 dockerfile     https://github.com/zed-extensions/dockerfile ${DOCKERFILE_DIGEST}
+env            https://github.com/zarifpour/zed-env ${ENV_DIGEST}
 fennel         https://github.com/notpeter/fennel-zed ${FENNEL_DIGEST}
 git-firefly    https://github.com/d1y/git_firefly ${GIT_FIREFLY_DIGEST}
 github-actions https://github.com/neoncitylights/zed-github-actions ${GITHUB_ACTIONS_DIGEST}
 golangci-lint  https://github.com/zed-extensions/golangci-lint ${GOLANGCI_LINT_DIGEST}
 gotmpl         https://github.com/hjr265/zed-gotmpl ${GOTMPL_DIGEST}
+jinja2         https://github.com/archerhume/zed-jinja2-support ${JINJA2_DIGEST}
 json5          https://github.com/ChunzhengLab/json5-zed-extension ${JSON5_DIGEST}
+log            https://github.com/nervenes/zed-log ${LOG_DIGEST}
 make           https://github.com/caius/zed-make ${MAKE_DIGEST}
 modus-themes   https://github.com/vitallium/zed-modus-themes ${MODUS_THEMES_DIGEST}
 perl           https://github.com/tree-sitter-perl/zed-perl ${PERL_DIGEST}
+python-requirements https://github.com/dargor/zed-python-requirements ${PYTHON_REQUIREMENTS_DIGEST}
 scss           https://github.com/bajrangCoder/zed-scss ${SCSS_DIGEST}
 EXTENSIONS
 HERE
