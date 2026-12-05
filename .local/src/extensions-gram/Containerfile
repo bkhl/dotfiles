@@ -45,6 +45,10 @@ HERE
 ARG ANSIBLE_VERSION=1.0.0
 ARG ANSIBLE_DIGEST=0bf597ed8fb4e3de431def79eaec3521a018174a
 
+# renovate: datasource=github-tags depName=thedadams/zed-comment
+ARG COMMENT_VERSION=v0.6.8
+ARG COMMENT_DIGEST=6414a6ce2c1e3ef99ec23d9327ad8d1957f23b79
+
 # renovate: datasource=github-tags depName=huacnlee/zed-csv
 ARG CSV_VERSION=v0.0.3
 ARG CSV_DIGEST=8d3c12917161220b5738bbdacd51ec247013abe3
@@ -109,6 +113,10 @@ ARG PYTHON_REQUIREMENTS_DIGEST=8216e06e89a6c5e3f824d9902aec4f40ee2c204b
 ARG SCSS_VERSION=v0.2.1
 ARG SCSS_DIGEST=18deab7712272b64a4ca24ed0950618631d77fa8
 
+# renovate: datasource=github-tags depName=pranavmangal/zed-ssh-config
+ARG SSH_CONFIG_VERSION=0.4.0
+ARG SSH_CONFIG_DIGEST=562a6aa7fd87967ceb1c3aa1d4c2d6fb98ba2c27
+
 RUN --mount=type=tmpfs,target=/build <<HERE
 set -xeuo pipefail
 
@@ -129,6 +137,7 @@ while read -r id url commit <&3; do
     tar -xzf "/build/output/${id}/archive.tar.gz" -C "/data/${id}"
 done 3<<EXTENSIONS
 ansible        https://github.com/kartikvashistha/zed-ansible ${ANSIBLE_DIGEST}
+comment        https://github.com/thedadams/zed-comment ${COMMENT_DIGEST}
 csv            https://github.com/huacnlee/zed-csv ${CSV_DIGEST}
 dockerfile     https://github.com/zed-extensions/dockerfile ${DOCKERFILE_DIGEST}
 env            https://github.com/zarifpour/zed-env ${ENV_DIGEST}
@@ -145,6 +154,7 @@ modus-themes   https://github.com/vitallium/zed-modus-themes ${MODUS_THEMES_DIGE
 perl           https://github.com/tree-sitter-perl/zed-perl ${PERL_DIGEST}
 python-requirements https://github.com/dargor/zed-python-requirements ${PYTHON_REQUIREMENTS_DIGEST}
 scss           https://github.com/bajrangCoder/zed-scss ${SCSS_DIGEST}
+ssh-config     https://github.com/pranavmangal/zed-ssh-config ${SSH_CONFIG_DIGEST}
 EXTENSIONS
 HERE
 
