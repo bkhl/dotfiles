@@ -28,5 +28,4 @@ check notify:
 prune:
 	podman image prune --force
 	buildah rm --all
-	podman artifact rm --all
-	rm -rf .cache/gnome-software .cache/libdnf5
+	rm -rf .local/share/containers/storage/artifacts .cache/gnome-software .cache/libdnf5
