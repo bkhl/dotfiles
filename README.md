@@ -30,6 +30,12 @@ Check if there are updates:
 make -C ~ check
 ```
 
+Free disk space, by removing unused Podman data and some caches:
+
+```sh
+make -C ~ prune
+```
+
 ## Artifacts
 
 GitHub Action workflows build these in containers, and publish them as OCI

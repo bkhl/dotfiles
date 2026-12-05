@@ -24,3 +24,9 @@ backup_timer:
 
 check notify:
 	"$(CURDIR)/.local/libexec/install-artifacts.py" $@
+
+prune:
+	podman image prune --force
+	buildah rm --all
+	podman artifact rm --all
+	rm -rf .cache/gnome-software .cache/libdnf5
