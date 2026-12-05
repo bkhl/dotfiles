@@ -10,6 +10,9 @@ config:
 	# Fonts
 	dconf write /org/gnome/desktop/interface/monospace-font-name "'$(MONOSPACE_FONT)'"
 
+	# High contrast mode
+	dconf write /org/gnome/desktop/a11y/interface/high-contrast 'true'
+
 	# Disable activity hot corner
 	dconf write /org/gnome/desktop/interface/enable-hot-corners 'false'
 
