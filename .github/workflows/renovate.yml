@@ -1,11 +1,16 @@
 ---
+name: Renovate
+
 on:
   schedule:
     - cron: "42 23 * * *"
   workflow_dispatch:
+
 concurrency:
   group: ${{ github.workflow }}
+
 permissions: {}
+
 jobs:
   renovate:
     runs-on: ubuntu-latest
