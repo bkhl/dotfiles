@@ -13,6 +13,7 @@ permissions: {}
 
 jobs:
   renovate:
+    name: Renovate
     runs-on: ubuntu-latest
     steps:
       - name: Get a GitHub App token
