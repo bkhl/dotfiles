@@ -93,6 +93,7 @@
 
   // The GitHub Actions extension does not itself detect workflow files.
   "file_types": {
+    "Fennel": ["fnl", "fnlm"],
     "GitHub Actions": [
       "**/.github/workflows/*.yml",
       "**/.github/workflows/*.yaml",
