@@ -6,19 +6,19 @@ all:
 bootstrap:
 	"$(CURDIR)/.local/libexec/bootstrap.py"
 
-desktop_config:
-	$(MAKE) -C .local/src/desktop_config
+gnome-config:
+	$(MAKE) -C .local/src/gnome-config
 
-install: artifacts artifact_check_timer desktop_config
+install: artifacts artifact-check-timer gnome-config
 
 artifacts:
 	"$(CURDIR)/.local/libexec/install-artifacts.py" install
 
-artifact_check_timer:
+artifact-check-timer:
 	systemctl --user daemon-reload
 	systemctl --user enable --now check-artifacts.timer
 
-backup_timer:
+backup-timer:
 	systemctl --user daemon-reload
 	systemctl --user enable --now backup.timer
 
