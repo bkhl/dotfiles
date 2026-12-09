@@ -90,6 +90,10 @@
       },
       "format_on_save": "on",
     },
+    "Python": {
+      "enable_language_server": true,
+      "language_servers": ["ruff"],
+    },
     "Shell Script": {
       "enable_language_server": true,
       "language_servers": ["bash-language-server"],
@@ -186,6 +190,20 @@
           "--interactive",
           "--pid=host",
           "ghcr.io/bkhl/tool-images/lemminx:latest",
+        ],
+      },
+    },
+    "ruff": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--network=none",
+          "ghcr.io/astral-sh/ruff:latest",
+          "server",
         ],
       },
     },
