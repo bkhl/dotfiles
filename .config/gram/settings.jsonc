@@ -90,6 +90,10 @@
       },
       "format_on_save": "on",
     },
+    "Lua": {
+      "enable_language_server": true,
+      "language_servers": ["lua-language-server"],
+    },
     "Python": {
       "enable_language_server": true,
       "language_servers": ["ruff"],
@@ -190,6 +194,19 @@
           "--interactive",
           "--pid=host",
           "ghcr.io/bkhl/tool-images/lemminx:latest",
+        ],
+      },
+    },
+    "lua-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--network=none",
+          "ghcr.io/bkhl/tool-images/lua-language-server:latest",
         ],
       },
     },
