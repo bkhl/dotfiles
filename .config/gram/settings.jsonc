@@ -84,7 +84,7 @@
     },
     "TOML": {
       "enable_language_server": true,
-      "language_servers": ["taplo"],
+      "language_servers": ["tombi"],
     },
     "YAML": {
       "enable_language_server": true,
@@ -159,7 +159,7 @@
         ],
       },
     },
-    "taplo": {
+    "tombi": {
       "binary": {
         "path": "podman",
         "arguments": [
@@ -167,7 +167,7 @@
           "--rm",
           "--interactive",
           "--pid=host",
-          "ghcr.io/bkhl/tool-images/taplo:latest",
+          "ghcr.io/bkhl/tool-images/tombi:latest",
         ],
       },
     },
