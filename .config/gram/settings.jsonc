@@ -59,6 +59,10 @@
       "enable_language_server": true,
       "language_servers": ["gh-actions-language-server"],
     },
+    "HTML": {
+      "enable_language_server": true,
+      "language_servers": ["superhtml"],
+    },
     "JSON": {
       "enable_language_server": true,
       "language_servers": ["json-language-server"],
@@ -176,6 +180,19 @@
           "--interactive",
           "--pid=host",
           "ghcr.io/bkhl/tool-images/lemminx:latest",
+        ],
+      },
+    },
+    "superhtml": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--network=none",
+          "ghcr.io/bkhl/tool-images/superhtml:latest",
         ],
       },
     },
