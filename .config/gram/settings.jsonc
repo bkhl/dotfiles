@@ -4,6 +4,7 @@
    */
   "base_keymap": "VSCode",
   "show_completions_on_input": false,
+  "always_treat_brackets_as_autoclosed": true,
 
   /*
    * Panels and windows
