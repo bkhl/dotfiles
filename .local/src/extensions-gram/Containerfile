@@ -45,10 +45,6 @@ HERE
 ARG ANSIBLE_VERSION=1.0.0
 ARG ANSIBLE_DIGEST=0bf597ed8fb4e3de431def79eaec3521a018174a
 
-# renovate: datasource=github-tags depName=thedadams/zed-comment
-ARG COMMENT_VERSION=v0.6.8
-ARG COMMENT_DIGEST=6414a6ce2c1e3ef99ec23d9327ad8d1957f23b79
-
 # renovate: datasource=github-tags depName=huacnlee/zed-csv
 ARG CSV_VERSION=v0.0.3
 ARG CSV_DIGEST=8d3c12917161220b5738bbdacd51ec247013abe3
@@ -133,7 +129,6 @@ while read -r id url commit <&3; do
     tar -xzf "/build/output/${id}/archive.tar.gz" -C "/data/${id}"
 done 3<<EXTENSIONS
 ansible        https://github.com/kartikvashistha/zed-ansible ${ANSIBLE_DIGEST}
-comment        https://github.com/thedadams/zed-comment ${COMMENT_DIGEST}
 csv            https://github.com/huacnlee/zed-csv ${CSV_DIGEST}
 dockerfile     https://github.com/zed-extensions/dockerfile ${DOCKERFILE_DIGEST}
 fennel         https://github.com/notpeter/fennel-zed ${FENNEL_DIGEST}
