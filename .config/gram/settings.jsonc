@@ -106,6 +106,10 @@
       "enable_language_server": true,
       "language_servers": ["tombi"],
     },
+    "Typst": {
+      "enable_language_server": true,
+      "language_servers": ["tinymist"],
+    },
     "XML": {
       "enable_language_server": true,
       "language_servers": ["lemminx"],
@@ -235,6 +239,31 @@
           "--network=none",
           "ghcr.io/bkhl/tool-images/superhtml:latest",
         ],
+      },
+    },
+    "tinymist": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--network=host",
+          "ghcr.io/bkhl/tool-images/tinymist:latest",
+          "lsp",
+        ],
+      },
+      "initialization_options": {
+        "preview": {
+          "background": {
+            "enabled": true,
+            "args": [
+              "--data-plane-host=127.0.0.1:23635",
+              "--invert-colors=never",
+            ],
+          },
+        },
       },
     },
     "tombi": {
