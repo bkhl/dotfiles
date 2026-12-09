@@ -57,10 +57,6 @@ ARG CSV_DIGEST=8d3c12917161220b5738bbdacd51ec247013abe3
 ARG DOCKERFILE_VERSION=v0.3.0
 ARG DOCKERFILE_DIGEST=b7654306705893d3617565443e1156ff956aacbe
 
-# No tags. Commit of version 0.0.2 in the Zed extension registry.
-ARG ENV_VERSION=main
-ARG ENV_DIGEST=e3157c31fa3cf9511af16aae3e40b712b7eec549
-
 # No tags. Commit of version 0.2.0 in the Zed extension registry.
 ARG FENNEL_VERSION=main
 ARG FENNEL_DIGEST=93d723be679281aa18b1f402f3251b6cf3d91af1
@@ -140,7 +136,6 @@ ansible        https://github.com/kartikvashistha/zed-ansible ${ANSIBLE_DIGEST}
 comment        https://github.com/thedadams/zed-comment ${COMMENT_DIGEST}
 csv            https://github.com/huacnlee/zed-csv ${CSV_DIGEST}
 dockerfile     https://github.com/zed-extensions/dockerfile ${DOCKERFILE_DIGEST}
-env            https://github.com/zarifpour/zed-env ${ENV_DIGEST}
 fennel         https://github.com/notpeter/fennel-zed ${FENNEL_DIGEST}
 git-firefly    https://github.com/d1y/git_firefly ${GIT_FIREFLY_DIGEST}
 github-actions https://github.com/neoncitylights/zed-github-actions ${GITHUB_ACTIONS_DIGEST}
