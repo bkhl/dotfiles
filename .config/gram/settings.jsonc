@@ -59,6 +59,10 @@
       "enable_language_server": true,
       "language_servers": ["gh-actions-language-server"],
     },
+    "JSON": {
+      "enable_language_server": true,
+      "language_servers": ["json-language-server"],
+    },
     "JSONC": {
       "enable_language_server": true,
       "language_servers": ["json-language-server"],
