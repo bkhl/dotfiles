@@ -51,6 +51,10 @@
   "prettier": { "allowed": false },
 
   "languages": {
+    "CSS": {
+      "enable_language_server": true,
+      "language_servers": ["vscode-css-language-server"],
+    },
     "Dockerfile": {
       "enable_language_server": true,
       "language_servers": ["dockerfile-language-server"],
@@ -167,7 +171,9 @@
           "--rm",
           "--interactive",
           "--pid=host",
-          "ghcr.io/bkhl/tool-images/json-lsp:latest",
+          "ghcr.io/bkhl/tool-images/vscode-langservers-extracted:latest",
+          "vscode-json-language-server",
+          "--stdio",
         ],
       },
     },
@@ -205,6 +211,21 @@
           "--interactive",
           "--pid=host",
           "ghcr.io/bkhl/tool-images/tombi:latest",
+        ],
+      },
+    },
+    "vscode-css-language-server": {
+      "binary": {
+        "path": "podman",
+        "arguments": [
+          "run",
+          "--rm",
+          "--interactive",
+          "--pid=host",
+          "--network=none",
+          "ghcr.io/bkhl/tool-images/vscode-langservers-extracted:latest",
+          "vscode-css-language-server",
+          "--stdio",
         ],
       },
     },
