@@ -58,3 +58,6 @@ config:
 	dconf write /org/gnome/desktop/input-sources/mru-sources "$(INPUT_SOURCES)"
 	dconf write /org/gnome/desktop/input-sources/per-window 'false'
 	dconf write /org/gnome/desktop/input-sources/xkb-options "['lv3:ralt_switch', 'compose:caps']"
+
+	# Make app switcher cycle between windows in the current workspace only
+	dconf write /org/gnome/shell/app-switcher/current-workspace-only 'true'
