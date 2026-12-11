@@ -16,6 +16,11 @@ config:
 	# Accent colour
 	dconf write /org/gnome/desktop/interface/accent-color "'teal'"
 
+	# Desktop background
+	dconf write /org/gnome/desktop/background/picture-options "'stretched'"
+	dconf write /org/gnome/desktop/background/picture-uri "'file://$(HOME)/.local/share/backgrounds/teal-light.svg'"
+	dconf write /org/gnome/desktop/background/picture-uri-dark "'file://$(HOME)/.local/share/backgrounds/teal-dark.svg'"
+
 	# Clock
 	dconf write /org/gnome/desktop/interface/clock-format "'24h'"
 	dconf write /org/gnome/desktop/interface/clock-show-weekday 'true'
