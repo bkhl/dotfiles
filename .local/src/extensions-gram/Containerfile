@@ -85,9 +85,9 @@ ARG JSON5_DIGEST=14e9d178d49adb9a2c609aade02b873d548b6671
 ARG LOG_VERSION=v0.0.7
 ARG LOG_DIGEST=cbbdf73a0ae75988acb7fd71cece9a76270ac49d
 
-# renovate: datasource=github-tags depName=caius/zed-make
-ARG MAKE_VERSION=v1.1.2
-ARG MAKE_DIGEST=f7c5052790c20b4ec2aad87f28fc85860d151443
+# No tags. Fork of caius/zed-make that reads GRAM_* environment variables.
+ARG MAKE_VERSION=main
+ARG MAKE_DIGEST=07fd3a0dbff3ca53d28b00d9b842abea5975221c
 
 # renovate: datasource=github-tags depName=vitallium/zed-modus-themes
 ARG MODUS_THEMES_VERSION=v0.2.1
@@ -139,7 +139,7 @@ gotmpl         https://github.com/hjr265/zed-gotmpl ${GOTMPL_DIGEST}
 jinja2         https://github.com/archerhume/zed-jinja2-support ${JINJA2_DIGEST}
 json5          https://github.com/ChunzhengLab/json5-zed-extension ${JSON5_DIGEST}
 log            https://github.com/nervenes/zed-log ${LOG_DIGEST}
-make           https://github.com/caius/zed-make ${MAKE_DIGEST}
+make           https://github.com/bkhl/gram-make ${MAKE_DIGEST}
 modus-themes   https://github.com/vitallium/zed-modus-themes ${MODUS_THEMES_DIGEST}
 perl           https://github.com/tree-sitter-perl/zed-perl ${PERL_DIGEST}
 python-requirements https://github.com/dargor/zed-python-requirements ${PYTHON_REQUIREMENTS_DIGEST}
