@@ -54,6 +54,7 @@ config:
 	dconf write /org/gnome/Ptyxis/restore-session false
 	dconf write /org/gnome/Ptyxis/restore-window-size false
 	dconf write /org/gnome/Ptyxis/audible-bell false
+	dconf write /org/gnome/Ptyxis/enable-a11y false
 	dconf write /org/gnome/Ptyxis/interface-style "'system'"
 	dconf write /org/gnome/Ptyxis/profile-uuids "['$(PTYXIS_PROFILE_UUID)']"
 	dconf write /org/gnome/Ptyxis/default-profile-uuid "'$(PTYXIS_PROFILE_UUID)'"
