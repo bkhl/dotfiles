@@ -4,6 +4,8 @@ MONOSPACE_FONT := Synkronisius Sans Fixed 13
 
 INPUT_SOURCES := [('xkb', 'us+altgr-intl'), ('xkb', 'th')]
 
+PTYXIS_PROFILE_UUID := 6e19c4123a4ab6cfe8e583ee68e7f81d
+
 all: config
 
 config:
@@ -51,6 +53,12 @@ config:
 	# Ptyxis terminal emulator
 	dconf write /org/gnome/Ptyxis/restore-session 'false'
 	dconf write /org/gnome/Ptyxis/restore-window-size 'false'
+	dconf write /org/gnome/Ptyxis/audible-bell 'false'
+	dconf write /org/gnome/Ptyxis/interface-style "'system'"
+	dconf write /org/gnome/Ptyxis/profile-uuids "['$(PTYXIS_PROFILE_UUID)']"
+	dconf write /org/gnome/Ptyxis/default-profile-uuid "'$(PTYXIS_PROFILE_UUID)'"
+	dconf write /org/gnome/Ptyxis/Profiles/$(PTYXIS_PROFILE_UUID)/palette "'gnome-high-contrast'"
+	dconf write /org/gnome/Ptyxis/Profiles/$(PTYXIS_PROFILE_UUID)/limit-scrollback 'false'
 
 	# Disable activity hot corner
 	dconf write /org/gnome/desktop/interface/enable-hot-corners 'false'
