@@ -33,7 +33,7 @@ config:
 	# Night Light
 	dconf write /org/gnome/settings-daemon/plugins/color/night-light-enabled true
 	dconf write /org/gnome/settings-daemon/plugins/color/night-light-schedule-automatic true
-	dconf write /org/gnome/settings-daemon/plugins/color/night-light-temperature 'uint32 3700'
+	dconf write /org/gnome/settings-daemon/plugins/color/night-light-temperature "uint32 3700"
 
 	# Do not suspend when on AC power
 	dconf write /org/gnome/settings-daemon/plugins/power/sleep-inactive-ac-type "'nothing'"
