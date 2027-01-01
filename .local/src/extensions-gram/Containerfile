@@ -1,8 +1,8 @@
 FROM docker.io/library/rust:1.100.1-trixie@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f AS builder
 
 # renovate: datasource=gitea-tags depName=GramEditor/gram registryUrl=https://codeberg.org
-ARG GRAM_VERSION=3.7.0
-ARG GRAM_DIGEST=636ba5e8ea70ff670154165e8a4bd8bc899698d1
+ARG GRAM_VERSION=3.8.1
+ARG GRAM_DIGEST=1caaf641d8de72d8be58fe721fe525b0c63c0dc3
 
 RUN --mount=type=tmpfs,target=/build <<HERE
 set -xeuo pipefail
